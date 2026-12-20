@@ -1,8 +1,13 @@
 #The code below is responsible for transforming the bronze dataset into gold
 import pandas as pd
 
-def extracao_dados(path:str) -> pd.DataFrame:
+def data_extraction(path:str) -> pd.DataFrame:
     df = pd.read_csv(path, encoding="latin1")
     print(f"Extracted: {df.shape[0]} rows, {df.shape[1]} loaded columns. ")
     return df 
+
+def data_transformation(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.drop_duplicates()
+    df = df.dropna(subset=["Person ID", "Occupation"])
+    return df
 
