@@ -17,6 +17,6 @@ def load_data(df: pd.DataFrame, path: str):
     print(f"Load: Data saved in {path}")
 
 if __name__ == "__main__":
-    df = data_extraction("\data\raw\Sleep_health_and_lifestyle_dataset.csv")
+    df = data_extraction("data/raw/Sleep_health_and_lifestyle_dataset.csv")
     df = data_transformation(df)
-    load_data(df, "processed\sleep_and_lifestyle\data\processed")
+    load_data(df, "data/processed/Sleep_health_and_lifestyle_Gold.csv")
