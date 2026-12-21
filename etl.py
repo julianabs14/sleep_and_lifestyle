@@ -9,5 +9,11 @@ def data_extraction(path:str) -> pd.DataFrame:
 def data_transformation(df: pd.DataFrame) -> pd.DataFrame:
     df = df.drop_duplicates()
     df = df.dropna(subset=["Person ID", "Occupation"])
+    print(f"Transform: {df.shape[0]}rows.")
     return df
+
+def load_data(df: pd.DataFrame, path: str):
+    df.to_csv(path, index=False)
+    print(f"Load: Data saved in {path}")
+
 
